@@ -1,3 +1,5 @@
+from itertools import combinations
+
 import numpy as np
 
 
@@ -177,3 +179,93 @@ for _ in range(400):
     np.testing.assert_allclose(observed_chi_squared, exact, atol=1e-12)
 
 print('Noisy affine laws and 400 sign-dithered noisy divergence checks passed.')
+
+
+def probe_flip(theta, probe_axis, sign, bath):
+    probe = (I + sign * probe_axis) / 2
+    opposite = I - probe
+    return trace_system(np.kron(opposite, I) @ collide(theta, probe, bath))
+
+
+def check_retained_bath(rng):
+    directions = [(axis, sign) for axis in range(3) for sign in (-1, 1)]
+    signed_vectors = [sign * np.eye(3)[axis] for axis, sign in directions]
+    vectors = [*signed_vectors, np.array([1, 1, 0]) / np.sqrt(2)]
+    for _ in range(80):
+        direction = rng.normal(size=3)
+        vectors.append(direction / np.linalg.norm(direction) * rng.random())
+
+    transfer_floor = 0.03
+    for index, vector in enumerate(vectors):
+        bath = (I + operator(vector)) / 2
+        trial = rng.normal(size=(8, 2)) + 1j * rng.normal(size=(8, 2))
+        kraus = np.linalg.qr(trial)[0].reshape(4, 2, 2)
+
+        def bath_channel(state):
+            return sum(matrix @ state @ matrix.conj().T for matrix in kraus)
+
+        for read_axis in PAULI:
+            shift = np.trace(read_axis @ bath_channel(I / 2)).real
+            transfer = np.array(
+                [np.trace(read_axis @ bath_channel(axis / 2)).real for axis in PAULI]
+            )
+            masses = []
+            for axis, sign in directions:
+                if index < len(directions) + 1:
+                    probabilities = np.full(2, transfer_floor)
+                else:
+                    probabilities = rng.uniform(transfer_floor, 1, size=2)
+                theta1, theta2 = (
+                    rng.choice([-1, 1], size=2) * np.arcsin(np.sqrt(probabilities))
+                )
+                probe = (I + sign * PAULI[axis]) / 2
+                heralded = probe_flip(theta1, PAULI[axis], sign, bath)
+                first_mass = probabilities[0] * (1 - sign * vector[axis]) / 2
+                np.testing.assert_allclose(heralded, first_mass * probe, atol=2e-13)
+                preserved = trace_system(collide(theta2, probe, heralded))
+                np.testing.assert_allclose(preserved, heralded, atol=2e-13)
+
+                output = bath_channel(heralded)
+                negative, positive = [
+                    np.trace(probe_flip(theta2, read_axis, reset_sign, output)).real
+                    for reset_sign in (-1, 1)
+                ]
+                mass = (negative + positive) / 12
+                score = (negative - positive) / 12
+                masses.append(mass)
+                expected_mass = first_mass * probabilities[1] / 12
+                np.testing.assert_allclose(mass, expected_mass, atol=2e-13)
+                np.testing.assert_allclose(
+                    score, mass * (shift + sign * transfer[axis]), atol=2e-13
+                )
+
+            for first, second in combinations(range(len(directions)), 2):
+                sum_norm = np.linalg.norm(signed_vectors[first] + signed_vectors[second])
+                bound = transfer_floor**2 * (2 - sum_norm) / 24
+                assert masses[first] + masses[second] >= bound - 2e-13
+
+    print('Retained bath: grouped affine scores, two-bin floor, and blind herald reuse passed.')
+
+
+def check_sign_mixture(rng):
+    swap_with_reference = np.kron(SWAP, I)
+    identity = np.eye(8)
+    for _ in range(50):
+        amplitude = rng.normal(size=8) + 1j * rng.normal(size=8)
+        amplitude /= np.linalg.norm(amplitude)
+        state = np.outer(amplitude, amplitude.conj())
+        theta = rng.uniform(-np.pi, np.pi)
+        positive = np.cos(theta) * identity - 1j * np.sin(theta) * swap_with_reference
+        negative = positive.conj().T
+        average = (positive @ state @ negative + negative @ state @ positive) / 2
+        expected = (
+            np.cos(theta)**2 * state
+            + np.sin(theta)**2 * (swap_with_reference @ state @ swap_with_reference)
+        )
+        np.testing.assert_allclose(average, expected, atol=2e-13)
+
+    print('50 angle-sign mixtures with an entangled reference passed.')
+
+
+check_retained_bath(rng)
+check_sign_mixture(rng)

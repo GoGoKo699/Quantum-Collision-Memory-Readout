@@ -1,10 +1,11 @@
 # Quantum Collision Memory Readout
 
-> An accessible probe learns the affine Bloch action of a fixed hidden qubit channel with two drifting partial-SWAP collisions and a fresh mixed bath per block.
+> An accessible probe learns the affine Bloch action of a fixed hidden qubit channel using two drifting partial-SWAP collisions per block. The bath may be supplied fresh and mixed or retained across blocks.
 
 - [Overview](README.md) gives the protocol, principal sample rates and reader routes.
 - [Model](science/model.md) specifies exchange drift, private signs, budgets and probe-only access.
 - [Ideal tomography](science/tomography.md) proves the two-flip law, finite estimation, and full-channel ambiguity with a blind reset.
+- [Retained-bath tomography](science/retained-bath-tomography.md) treats arbitrary conditional bath states, estimates the channel by grouping accepted signed inputs, and states when a blind middle can reuse a previous final readout.
 - [Detection](science/testing.md) proves exact one-block measured chi-square information and matching testing exponents. The recorded and blind comparisons concern attempted blocks.
 - [Noisy binary detection](science/readout-noise.md) addresses one imperfect middle report. [Calibrated noisy tomography](science/calibrated-tomography.md) treats full affine estimation with a known report-error rate.
 - [Related work](references/RELATED_WORK.md) credits causal breaks, conditional correlations and earlier memory models.
