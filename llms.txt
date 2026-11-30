@@ -1,6 +1,6 @@
 # Quantum Collision Memory Readout
 
-> An accessible probe learns the affine Bloch action of a fixed hidden qubit channel with two drifting partial-SWAP collisions with either a fresh mixed bath per block or one retained bath qubit.
+> An accessible probe learns the affine Bloch action of a fixed hidden qubit channel using two drifting partial-SWAP collisions per block. The bath may be supplied fresh and mixed or retained across blocks.
 
 - [Overview](README.md) gives the protocol, principal sample rates and reader routes.
 - [Model](science/model.md) specifies exchange drift, private signs, budgets and probe-only access.

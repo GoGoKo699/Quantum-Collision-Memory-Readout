@@ -124,7 +124,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M05–M06, M11. This branch supplies one of the six Pauli eigenstates to the otherwise inaccessible bath channel.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
 
 ### M13 The second flip reads one output component
 
@@ -134,7 +134,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M04, M06–M07, M12. The final flip converts unknown exchange into a scalar factor multiplying a bath-channel response.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
 
 ### M14 The joint two-flip event
 
@@ -144,7 +144,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M08, M12–M13. This event law is the algebraic interface between the unknown channel and the estimator.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
 
 ### M15 A moment for the affine shift
 
@@ -154,7 +154,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M03, M08, M14. This recovers the output of the channel on the maximally mixed input.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
 
 ### M16 A moment for the transfer matrix
 
@@ -164,7 +164,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M03, M08, M14–M15. The same block record supports both an output-offset estimator and a transfer estimator.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
 
 ### M17 Full affine identification
 

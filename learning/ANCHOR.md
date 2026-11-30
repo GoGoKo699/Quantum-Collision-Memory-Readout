@@ -16,7 +16,7 @@ Howard M. Wiseman and Gerard J. Milburn, *Quantum Measurement and Control*, Camb
 | Textbook object | Here |
 |---|---|
 | Composite state and marginal | The probe and bath occupy separate qubit registers. A fresh probe can interact with a bath state already conditioned on the earlier record. |
-| Outcome operator | A flipped probe produces the bath operator $`-i\sin\theta\,|w\rangle\langle-w|`$. Its branch probability depends on the incoming bath, while its normalized output is the known input $`|w\rangle`$. |
+| Outcome operator | A flipped probe produces the bath operator $`-i\sin\theta\,\lvert w\rangle\langle-w\rvert`$. Its branch probability depends on the incoming bath, while its normalized output is the known input $`\lvert w\rangle`$. |
 | Estimation | The final probe flip estimates a component of the output of the fixed bath map $`r\mapsto\ell+Tr`$. The [fresh-bath estimator](../science/tomography.md) takes sign moments. The [retained-bath estimator](../science/retained-bath-tomography.md) groups its observations by signed input. |
 | Discrimination | The choice to record or discard the middle probe changes the available outcome laws. The [fresh-bath test](../science/testing.md) compares them on the same supply of mixed bath states. |
 | Imperfect detection | The [middle-readout noise model](../science/readout-noise.md) applies an independent bit error to the reported outcome. The conditional quantum state follows the actual measurement. |

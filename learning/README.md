@@ -4,7 +4,7 @@ The experiment reconstructs a bath channel without a direct bath measurement. A 
 
 Read the [Wiseman–Milburn anchor and bridge](ANCHOR.md) for states, channels, measurements and discrimination. The [30-milestone map](MILESTONES.md) connects those ideas to the experiment, its information bound and its readout requirements.
 
-## Worked example with a fresh bath
+## Worked example
 
 Start with a fresh maximally mixed bath. Take both measurement axes to be $`Z`$. Independently draw two fair signs $`P,R`$. Prepare the probe in the $`P`$ eigenstate before the first collision and in the $`R`$ eigenstate after the middle measurement. Keep a block for the estimator when the middle reading is $`-P`$ and the final reading is $`-R`$.
 
