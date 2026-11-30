@@ -1,5 +1,7 @@
 # Model and resources
 
+The model below supplies a fresh mixed bath in each block. The [retained-bath extension](retained-bath-tomography.md) replaces that supply promise and analyzes its own protocol and converse.
+
 ## Two collisions
 
 The lab controls a probe qubit $`S`$. A bath qubit $`E`$ begins each block in the maximally mixed state, independent of the probe and the past. The interactions are

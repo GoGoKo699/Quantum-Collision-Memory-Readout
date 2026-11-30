@@ -1,6 +1,6 @@
 # 30 milestones
 
-The first 11 milestones build the model from qubit states, measurements and classical records. The remaining 19 derive the protocol and compare its guarantees with a blind reset and a noisy readout. The questions progress from single events to the complete inference problem. The [Watrous bridge](ANCHOR.md) names the source sections used for prerequisites.
+The first 11 milestones build the model from qubit states, measurements and classical records. The remaining 19 derive the fresh-bath protocols, compare middle-readout interfaces, and extend tomography to one retained bath. The questions progress from single events to the complete inference problem. The [Wiseman–Milburn bridge](ANCHOR.md) names the source sections used for prerequisites.
 
 ## Background and preliminaries
 
@@ -12,7 +12,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** Start here. These coordinates describe both the controllable probe and the hidden bath.
 
-**Sources.** [Watrous §2.1](ANCHOR.md), [collision model](../science/model.md).
+**Sources.** [Wiseman–Milburn §1.2](ANCHOR.md), [collision model](../science/model.md).
 
 ### M02 Probe and bath registers
 
@@ -22,7 +22,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M01. A collision can change the bath and create joint correlations while access remains limited to the probe.
 
-**Sources.** [Watrous §§2.1–2.2](ANCHOR.md), [two collisions](../science/model.md#two-collisions).
+**Sources.** [Wiseman–Milburn Appendix A.2 and §1.2](ANCHOR.md), [two collisions](../science/model.md#two-collisions).
 
 ### M03 Quantum channels in Bloch coordinates
 
@@ -32,7 +32,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M01–M02. The shift and transfer fully specify the bath channel that the protocol estimates.
 
-**Sources.** [Watrous §2.2](ANCHOR.md), [tomography](../science/tomography.md).
+**Sources.** [Wiseman–Milburn §§1.3–1.4 and 3.6](ANCHOR.md), [tomography](../science/tomography.md).
 
 ### M04 Effects and observed outcomes
 
@@ -42,7 +42,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M01–M02. The experiment uses Pauli settings in its construction, while the converse allows arbitrary probe POVMs.
 
-**Sources.** [Watrous §2.3](ANCHOR.md), [probe access](../science/model.md#probe-access), [testing](../science/testing.md).
+**Sources.** [Wiseman–Milburn §§1.3–1.4](ANCHOR.md), [probe access](../science/model.md#probe-access), [testing](../science/testing.md).
 
 ### M05 Conditional bath states
 
@@ -52,7 +52,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M02, M04. This bookkeeping makes it possible to turn the middle probe reading into a bath preparation.
 
-**Sources.** [Watrous §§2.2–2.3](ANCHOR.md), [tomography](../science/tomography.md).
+**Sources.** [Wiseman–Milburn §§1.3–1.4](ANCHOR.md), [tomography](../science/tomography.md).
 
 ### M06 Partial SWAP
 
@@ -62,7 +62,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M02–M03. Later, longitudinal readouts eliminate the angle-sensitive commutator term exactly.
 
-**Sources.** [Watrous §§1.1, 2.2](ANCHOR.md), [two collisions](../science/model.md#two-collisions).
+**Sources.** [Wiseman–Milburn Appendix A.2 and §§3.6–3.7](ANCHOR.md), [two collisions](../science/model.md#two-collisions).
 
 ### M07 A probe reset between collisions
 
@@ -72,7 +72,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M02, M05–M06. The two reset interfaces differ by the information retained in a classical middle record.
 
-**Sources.** [Watrous §§2.2–2.3](ANCHOR.md), [probe access](../science/model.md#probe-access), [related work](../references/RELATED_WORK.md).
+**Sources.** [Wiseman–Milburn §§1.3–1.4](ANCHOR.md), [probe access](../science/model.md#probe-access), [related work](../references/RELATED_WORK.md).
 
 ### M08 Private signs and conditioning
 
@@ -82,7 +82,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M04–M07. Orthogonality of the sign components allows one event to encode both an offset and an input-dependent transfer.
 
-**Sources.** [Watrous §1.2](ANCHOR.md), [tomography](../science/tomography.md).
+**Sources.** [Wiseman–Milburn §1.2](ANCHOR.md), [tomography](../science/tomography.md).
 
 ### M09 Classical discrimination information
 
@@ -92,7 +92,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M04, M08. A rare outcome can have high relative contrast and determine the optimal weak-coupling exponent.
 
-**Sources.** [Watrous §§1.2, 3.1](ANCHOR.md), [testing](../science/testing.md).
+**Sources.** [Wiseman–Milburn §§1.2 and 2.7](ANCHOR.md), [testing](../science/testing.md).
 
 ### M10 Attempts and accepted events
 
@@ -124,7 +124,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M05–M06, M11. This branch supplies one of the six Pauli eigenstates to the otherwise inaccessible bath channel.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
 
 ### M13 The second flip reads one output component
 
@@ -134,7 +134,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M04, M06–M07, M12. The final flip converts unknown exchange into a scalar factor multiplying a bath-channel response.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
 
 ### M14 The joint two-flip event
 
@@ -144,7 +144,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M08, M12–M13. This event law is the algebraic interface between the unknown channel and the estimator.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
 
 ### M15 A moment for the affine shift
 
@@ -154,7 +154,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M03, M08, M14. This recovers the output of the channel on the maximally mixed input.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
 
 ### M16 A moment for the transfer matrix
 
@@ -164,7 +164,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M03, M08, M14–M15. The same block record supports both an output-offset estimator and a transfer estimator.
 
-**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example).
+**Sources.** [Tomography](../science/tomography.md), [worked example](README.md#worked-example-with-a-fresh-bath).
 
 ### M17 Full affine identification
 
@@ -234,7 +234,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M04–M06, M12, M21. This exposes the quantity through which a middle readout can change the information converse.
 
-**Sources.** [Testing](../science/testing.md), [Watrous §§2.1, 2.3](ANCHOR.md).
+**Sources.** [Testing](../science/testing.md), [Wiseman–Milburn §§1.3–1.4](ANCHOR.md).
 
 ### M24 The second collision bounds extractable information
 
@@ -244,7 +244,7 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Dependencies and connection.** M04, M06, M09, M13, M23. The resulting bound applies to all final POVMs on the probe.
 
-**Sources.** [Testing](../science/testing.md), [Watrous §3.1](ANCHOR.md).
+**Sources.** [Testing](../science/testing.md), [Wiseman–Milburn §2.7](ANCHOR.md).
 
 ### M25 Exact per-block information
 
@@ -296,12 +296,12 @@ The first 11 milestones build the model from qubit states, measurements and clas
 
 **Sources.** [Related work](../references/RELATED_WORK.md), [science overview](../science/README.md).
 
-### M30 The complete readout argument
+### M30 Heralding with a retained bath
 
-**Question.** Why does recording the middle flip change both identifiability and cost?
+**Question.** Can the same flip give a useful input when earlier observations have changed the bath?
 
-**Target.** Tell the complete story from a fresh hidden bath through the heralded input, randomized final readout, affine reconstruction, blind ambiguity and matched information bounds. Explain which assumption supports cancellation and which resource determines the weak-exchange rate.
+**Target.** Derive the branch probability from an arbitrary incoming bath. Show why a single signed bin can vanish, how two-bin lower bounds preserve the channel estimate, and when a final readout can supply the next bath input even with a blind middle.
 
-**Dependencies and connection.** M11, M17–M20, M26–M29. This joins the physical mechanism, statistical guarantee and practical noise boundary into one access comparison.
+**Dependencies and connection.** M11–M19, M26–M29. Explain how the same conditional preparation can instead certify an environmental sector for Ramsey sensing when a switchable exchange contact is supplied.
 
-**Sources.** [Science overview](../science/README.md), [worked example](README.md#worked-example).
+**Sources.** [Wiseman–Milburn §§4.1–4.2](ANCHOR.md), [retained-bath proof](../science/retained-bath-tomography.md), [Quantum-Sensing-Without-Bath-Resets](https://github.com/GoGoKo699/Quantum-Sensing-Without-Bath-Resets).

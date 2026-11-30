@@ -1,26 +1,24 @@
 # Educational anchor
 
-John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018. Use the author's standard-layout manuscript. The page numbers below refer to its printed pagination. [Author's manuscript](https://johnwatrous.com/wp-content/uploads/TQI.pdf) · [Publisher table of contents](https://assets.cambridge.org/97811071/80567/toc/9781107180567_toc.pdf)
+Howard M. Wiseman and Gerard J. Milburn, *Quantum Measurement and Control*, Cambridge University Press, 2010, hardback ISBN 978-0-521-80442-4. The reading locations and starting pages below were verified against the publisher's frontmatter. The project derives its channel and sampling formulas from the stated physical model. [Cambridge book record](https://www.cambridge.org/core/books/quantum-measurement-and-control/F78F445CD9AF00B10593405E9BAC6B9F) · [Publisher frontmatter](https://assets.cambridge.org/97805218/04424/frontmatter/9780521804424_frontmatter.pdf) · [DOI](https://doi.org/10.1017/CBO9780511813948)
 
 | Read | Use in this project |
 |---|---|
-| §§1.1–1.2, pp. 1–57, as needed | Hermitian operators, the trace, Pauli coordinates, convexity and conditional probability |
-| §2.1, pp. 58–71 | Probe and bath as separate qubits, product initial states, and marginal states |
-| §2.2, pp. 72–99 | Channels, complete positivity, trace preservation, unitary conjugation and discarding a register |
-| §2.3, pp. 100–119 | Effects and Born probabilities, then the conditional states produced by measurement |
-| §3.1, pp. 124–138 | Binary state discrimination and the optimization over accessible measurements |
-| §3.3, pp. 164–196, for context | The operational importance of which systems and ancillary inputs a distinguishing experiment can access |
+| Appendix A.2 and §1.2, as needed | Tensor products, density operators and probabilities for the two-qubit apparatus |
+| §§1.3–1.4, pp. 27 and 32 | Operators for outcomes, quantum instruments and unnormalized conditional bath states |
+| §§2.1–2.4, pp. 51, 54, 62 and 68, for context | Precision of parameter estimation and the effect of the measurement setting |
+| §2.7, p. 85 | Binary discrimination and the role of accessible measurements |
+| §§3.6–3.7, pp. 119 and 121, for context | Positive open-system dynamics and decoherence when a probe or bath degree of freedom is discarded |
+| §§4.1–4.2, pp. 148 and 149, and §4.8, p. 190 | Conditioning on a trajectory, separating the probability of an event from its state update, and modeling detector imperfections |
 
 ## From the source to the collision experiment
 
 | Textbook object | Here |
 |---|---|
-| Density operator | A qubit with Bloch vector $`\mathbf r`$ is represented by $`\rho(\mathbf r)=(I+\mathbf r\cdot\boldsymbol\sigma)/2`$. The bath starts each block with $`\mathbf r=0`$. |
-| Composite register | The probe $`S`$ and bath $`E`$ exchange polarization through a partial SWAP. The probe can be prepared and measured. The experiment accesses the bath only through these collisions. |
-| Channel on a register | The fixed bath channel between collisions is represented by $`\mathbf r\mapsto\boldsymbol\ell+T\mathbf r`$. The shift and the transfer matrix are both unknown. |
-| Measurement effect and conditional state | The first probe flip prepares a known bath eigenstate on that branch. The normalized state gives the input to the bath channel, and the trace of the unnormalized state gives the cost in trials. |
-| State discrimination | Once the second probe outputs are specified, measurement converts them to classical laws. The whole two-collision experiment is constrained by its middle record and available probe operations. |
+| Composite state and marginal | The probe and bath occupy separate qubit registers. A fresh probe can interact with a bath state already conditioned on the earlier record. |
+| Outcome operator | A flipped probe produces the bath operator $`-i\sin\theta\,|w\rangle\langle-w|`$. Its branch probability depends on the incoming bath, while its normalized output is the known input $`|w\rangle`$. |
+| Estimation | The final probe flip estimates a component of the output of the fixed bath map $`r\mapsto\ell+Tr`$. The [fresh-bath estimator](../science/tomography.md) takes sign moments. The [retained-bath estimator](../science/retained-bath-tomography.md) groups its observations by signed input. |
+| Discrimination | The choice to record or discard the middle probe changes the available outcome laws. The [fresh-bath test](../science/testing.md) compares them on the same supply of mixed bath states. |
+| Imperfect detection | The [middle-readout noise model](../science/readout-noise.md) applies an independent bit error to the reported outcome. The conditional quantum state follows the actual measurement. |
 
-Watrous develops the finite-dimensional language for the proof. The [collision model](../science/model.md) introduces the physical coupling and the access restrictions. The [tomography proof](../science/tomography.md) then derives the two-flip event law and cancellation of the unknown transfer probabilities. The [testing proof](../science/testing.md) optimizes the measured chi-square information and accounts for all attempted blocks. The [readout-noise analysis](../science/readout-noise.md) treats errors in the middle report.
-
-Start with the [worked example](README.md#worked-example) or use the [30-milestone map](MILESTONES.md) for the full conceptual route.
+The [30-milestone map](MILESTONES.md) develops the two-collision experiment and connects it to the retained-bath extension. Its final exercise compares how an observable probe flip can certify a bath input for tomography or a sector for sensing.
